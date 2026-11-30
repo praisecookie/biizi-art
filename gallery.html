@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exhibition Gallery | The Beauty of Colours | Annette Udoh</title>
+<meta name="description" content="Original acrylic paintings by Annette Udoh from The Beauty of Colours exhibition, each with its story, size and price in naira.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--bg2:#141414;--card:#1a1a1a;--text:#f5f2ea;--muted:#b0aa9c;--gold:#d4af37;--gold-soft:#e6c964;--line:rgba(212,175,55,.28);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;overflow-x:hidden;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+
+/* Nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(.9rem + env(safe-area-inset-top)) 1.25rem .9rem;border-bottom:1px solid var(--line)}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(13,13,13,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{font-family:var(--serif);font-size:1.7rem;font-weight:500;text-decoration:none;letter-spacing:.02em}
+.logo em{font-style:italic;color:var(--gold)}
+.menu-btn{background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--gold);position:relative;transition:.3s var(--ease)}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.links{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;list-style:none;opacity:0;visibility:hidden;transition:.4s var(--ease);z-index:-1}
+.links.open{opacity:1;visibility:visible}
+.links a{font-family:var(--serif);font-size:2.4rem;text-decoration:none}
+.links a:hover,.links a[aria-current]{color:var(--gold)}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--gold);color:#111;padding:.9rem 1.9rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.93rem;border:0;transition:.3s var(--ease)}
+.btn:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Intro */
+.intro{padding:8rem 0 2.5rem;background:radial-gradient(60% 60% at 90% 0%,rgba(212,175,55,.2),transparent 70%),var(--bg)}
+.intro h1{font-size:clamp(3rem,13vw,7rem)}
+.intro h1 em{font-style:italic;color:var(--gold)}
+.intro .sub{font-family:var(--serif);font-size:1.4rem;color:var(--gold-soft);margin:.6rem 0 1rem}
+.intro p{color:var(--muted);max-width:58ch}
+.intro p a{color:var(--gold);text-underline-offset:3px}
+
+/* Toolbar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.94);border-block:1px solid var(--line);padding:.8rem 0;margin-top:1.5rem}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font:inherit;font-size:.85rem;cursor:pointer;transition:.3s}
+.chips button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.tools{display:flex;gap:.8rem;align-items:center;font-size:.85rem;color:var(--muted)}
+.tools select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.85rem}
+
+/* Pieces */
+.piece{display:grid;gap:1.4rem;padding:2.5rem 0;border-top:1px solid var(--line)}
+.piece:first-child{border-top:0}
+.shot{position:relative;aspect-ratio:4/5;background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ph{height:100%;display:grid;place-items:center;text-align:center;padding:1rem;font-family:var(--serif);font-size:1.5rem;color:var(--muted);background:radial-gradient(80% 60% at 50% 40%,rgba(212,175,55,.14),transparent 70%)}
+.ph small{display:block;font-family:var(--sans);font-size:.8rem;margin-top:.3rem}
+@media(hover:hover){.piece:hover .shot img{transform:scale(1.04)}}
+.no{color:var(--muted);font-size:.82rem}
+.piece h2{font-size:clamp(2.2rem,7vw,3.4rem);margin:.2rem 0 .5rem}
+.price{font-family:var(--serif);font-size:2.1rem;color:var(--gold);line-height:1.1}
+.sold{display:inline-block;border:1px solid var(--gold);color:var(--gold-soft);border-radius:999px;padding:.2rem .9rem;font-size:.8rem;font-weight:600}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;margin:1.1rem 0;padding:1rem 0;border-block:1px solid var(--line)}
+.facts dt{color:var(--gold);font-size:.85rem}
+.facts dd{font-size:.97rem}
+.story{color:var(--muted);max-width:52ch;margin-bottom:1.4rem}
+.note{font-size:.8rem;color:var(--muted);margin-top:.8rem}
+
+/* Contact + footer */
+.contact{text-align:center;padding:4.5rem 0;border-top:1px solid var(--line);background:var(--bg2)}
+.contact h2{font-size:clamp(2.2rem,7vw,3.4rem);margin-bottom:.8rem}
+.contact p{color:var(--muted);max-width:50ch;margin:0 auto 1.4rem}
+.mail{font-family:var(--serif);font-size:clamp(1.5rem,6vw,2.6rem);color:var(--gold);text-decoration:none;word-break:break-word;border-bottom:1px solid var(--line)}
+.mail:hover{border-color:var(--gold)}
+footer{text-align:center;padding:2.5rem 1rem calc(2.5rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+
+@media(min-width:800px){
+  nav{padding:1.1rem 2.5rem}
+  .menu-btn{display:none}
+  .links{position:static;inset:auto;flex-direction:row;gap:2.2rem;opacity:1;visibility:visible;background:none;z-index:auto}
+  .links a{font-family:var(--sans);font-size:.92rem;color:var(--muted);transition:.3s}
+  .intro{padding:9rem 0 3rem}
+  .piece{grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center;padding:4rem 0}
+  .piece:nth-child(even) .shot{order:2}
+  html{scroll-padding-top:90px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo" aria-label="Annette Udoh, home">Annette <em>Udoh</em></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span></button>
+  <ul class="links" id="links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#story">Story</a></li>
+    <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="intro">
+  <div class="wrap">
+    <h1>Exhibition <em>Gallery</em></h1>
+    <p class="sub">The Beauty of Colours</p>
+    <p>Original acrylic paintings by Annette Udoh, each with the story behind it. Every original comes with a certificate of authenticity that you can <a href="verify.html">verify online</a>. Prices are in Nigerian naira (₦).</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filter by price">
+      <button type="button" data-f="all" aria-pressed="true">All works</button>
+      <button type="button" data-f="lo" aria-pressed="false">Under ₦300k</button>
+      <button type="button" data-f="mid" aria-pressed="false">₦300k – ₦450k</button>
+      <button type="button" data-f="hi" aria-pressed="false">₦500k and above</button>
+    </div>
+    <div class="tools"><span id="cnt"></span>
+      <label class="sr" for="sort" style="position:absolute;left:-9999px">Sort</label>
+      <select id="sort"><option value="def">Featured order</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="gallery"><div id="grid"></div><noscript><p style="padding:3rem 0">Please turn on JavaScript to see the gallery.</p></noscript></main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Enquire about a piece</h2>
+    <p>To buy a work, ask a question, or request more photos, write to Annette and mention the title of the piece.</p>
+    <a class="mail" href="mailto:udohannette@gmail.com">udohannette@gmail.com</a>
+  </div>
+</section>
+
+<footer>&copy; 2026 Annette Udoh. Lagos, Nigeria.</footer>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+const EMAIL = 'udohannette@gmail.com';
+const SIZE_UNIT = 'in';              // used when a size has no unit written. Change to 'cm' if needed.
+const D = 'Acrylic on canvas';
+// img: paste the link to the wall photo between the quotes. Set sold:true to show a "Sold" badge.
+const W = [
+ {c:'AU-2026-001',t:'Bloom I',s:'28 x 31.5',m:D,p:300000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067241/Bloom1_jomwtd.jpg',sold:false,story:'I loved to sing, and it had to be at the top of my voice. My mother would chase me out, calling me Tina Turner, and I would head into the bush with the chair she had given me. This is where my inspiration began. It was a beautiful childhood, and part of me would love to go back.'},
+ {c:'AU-2026-002',t:'Bloom II',s:'28 x 31.5',m:D,p:350000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067229/Bloom2_femrrp.jpg',sold:false,story:'Inspired by the Garden of Eden. A little girl who loved to sing found a safe place in the garden, where she could simply be herself.'},
+ {c:'AU-2026-003',t:'Bloom III',s:'28 x 31',m:D,p:400000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067233/Bloom3_gt06gy.jpg',sold:false,story:'I joined the choir as a child, before I really knew God. That choir became the start of my journey with Him, a journey that is still unfolding.'},
+ {c:'AU-2026-004',t:'Friends I',s:'24 x 36.5',m:D,p:200000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067230/Friends1_xs0lzy.jpg',sold:false,story:'In school you meet new friends, and it feels like an amazing journey. What we don’t realise is that each person is headed to a different destination, and sometimes we compare ourselves with others when every journey is its own. That is why each friend wears a different colour on their head. Life speaks in colours, and I used them to tell their journeys apart.'},
+ {c:'AU-2026-005',t:'Friends II',s:'24 x 35',m:D,p:250000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067238/Friends2_we1lwk.jpg',sold:false,story:'There was a time when a friendship felt like it would never fade. Then those friends become shadows. No calls, no messages, no word at all, and life suddenly becomes lonely.'},
+ {c:'AU-2026-006',t:'Ime I',s:'29 x 42.5',m:D,p:500000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067239/Ime1_kutz47.jpg',sold:false,story:'Inspired by how life turned out, from a beautiful childhood to seeing no one. Look closely and you will see a person ready and prepared to step out, but delays turned the story the other way around.'},
+ {c:'AU-2026-007',t:'Ime II',s:'29.5 x 41',m:D,p:800000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067240/Ime2_eze1be.jpg',sold:false,story:'A girl who became tired and simply gave up. She looks at everything around her but stares at nothing.'},
+ {c:'AU-2026-008',t:'Ime III',s:'34.5 x 28',m:D,p:300000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067245/Ime3_ccuadj.jpg',sold:false,story:'I decided to wait, and to praise God while I wait, no matter the circumstances. Ime means patience, and it is my brother’s name. God opened my eyes to see that it was more than a name. It was a season of waiting.'},
+ {c:'AU-2026-009',t:'Peace I',s:'20 x 39.5',m:D,p:500000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067238/Peace1wl69puwl69puwl69_ccl7iu.jpg',sold:false,story:'Inspired by life’s long wait, and the decision that complete surrender to God is the best option.'},
+ {c:'AU-2026-010',t:'Peace II',s:'20 x 40',m:D,p:200000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067249/Peace2_xxunobxxunobxxun_j16mhp.jpg',sold:false,story:'After a long wait, calm becomes a choice. This piece watches the world quietly, resting in God through it all.'},
+ {c:'AU-2026-011',t:'Peace III',s:'19.5 x 39.5',m:D,p:500000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067255/Peace_3_jhi0qz.jpg',sold:false,story:'A smile that speaks peace without a word. It comes from a heart that has waited long and surrendered fully to God.'},
+ {c:'AU-2026-012',t:'A Happy Journey I',s:'24.5 x 36.5',m:D,p:300000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067226/A_Happy_Journey_1_x1dgad.jpg',sold:false,story:'The beginning of a life journey: a single man and a single woman meet, and two paths become one.'},
+ {c:'AU-2026-013',t:'A Happy Journey II',s:'24.5 x 36.5',m:D,p:300000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067226/A_Happy_Journey_2_xfzfjo.jpg',sold:false,story:'The happy ending, made real. Where the first piece shows two people meeting, this one shows what grew from it, including their child.'},
+ {c:'AU-2026-014',t:'The Collector',s:'27.5 x 41',m:D,p:500000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067252/the_collector_barhg3.jpg',sold:false,story:'A tribute to the art lover: the silent observation, the careful mindset, and the tilt of the head as they try to understand what the painter was thinking.'},
+ {c:'AU-2026-015',t:'Let There be Light I',s:'40 cm',m:D,p:150000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067246/LTBL_1_iqno9n.jpg',sold:false,story:'Inspired by the theme of the Oasis International Conference 2026. The title comes from the first words God spoke over creation, a reminder that where He speaks, light follows.'},
+ {c:'AU-2026-016',t:'Let There be Light II',s:'21 x 35',m:D,p:250000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067250/LTBL_2_vpmd2q.jpg',sold:false,story:'A companion to the first piece, also inspired by the theme of the Oasis International Conference 2026. Together they carry one message: let there be light.'},
+ {c:'AU-2026-017',t:'Nature',s:'26.5 x 60',m:D,p:500000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067275/nature_qvdpta.png',sold:false,story:'A tribute to God’s creation, painted in gratitude for the world He made.'},
+ {c:'AU-2026-018',t:'Beauty of Colours',s:'32 x 60',m:D,p:500000,img:'https://res.cloudinary.com/dzneyqbo9/image/upload/v1796067252/TBOC_x6cunx.jpg',sold:false,story:'Every colour on my palette, brought together in a single work. It is the theme of this exhibition in its purest form: life is never one shade.'}
+];
+/* ===== Do not edit below this line ===== */
+const grid = document.getElementById('grid'), cnt = document.getElementById('cnt'), chips = document.getElementById('chips'), sel = document.getElementById('sort');
+const naira = n => '₦' + n.toLocaleString('en-NG');
+const size = s => (/[a-z]/i.test(s) ? s : s + ' ' + SIZE_UNIT).replace(/ x /g, ' × ');
+const inRange = {all: () => true, lo: p => p < 300000, mid: p => p >= 300000 && p < 500000, hi: p => p >= 500000};
+let f = 'all';
+
+function render() {
+  const L = W.map((w, i) => Object.assign({n: i + 1}, w)).filter(w => inRange[f](w.p));
+  if (sel.value === 'asc') L.sort((a, b) => a.p - b.p);
+  if (sel.value === 'desc') L.sort((a, b) => b.p - a.p);
+  cnt.textContent = L.length + (L.length === 1 ? ' work' : ' works');
+  grid.innerHTML = L.map(w => {
+    const photo = w.img ? '<img loading="lazy" src="' + w.img + '" alt="' + w.t + ' by Annette Udoh, hung on a wall">' : '<div class="ph"><div>' + w.t + '<small>Photo coming soon</small></div></div>';
+    const mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Enquiry: ' + w.t + ' (' + w.c + ')') + '&body=' + encodeURIComponent('Hello Annette,\n\nI would like to enquire about "' + w.t + '" (' + w.c + ').\n\nMy name:\nMy phone number:\n');
+    return '<article class="piece"><div class="shot">' + photo + '</div><div><p class="no">Piece ' + String(w.n).padStart(2, '0') + ' of ' + W.length + '</p><h2>' + w.t + '</h2>' +
+      (w.sold ? '<span class="sold">Sold</span>' : '<p class="price">' + naira(w.p) + '</p>') +
+      '<dl class="facts"><dt>Medium</dt><dd>' + w.m + '</dd><dt>Size</dt><dd>' + size(w.s) + '</dd><dt>Certificate</dt><dd>' + w.c + '</dd></dl>' +
+      '<p class="story">' + w.story + '</p>' +
+      (w.sold ? '' : '<a class="btn" href="' + mail + '">Enquire about this piece</a><p class="note">Includes a certificate of authenticity.</p>') + '</div></article>';
+  }).join('');
+}
+chips.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  f = b.dataset.f; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+});
+sel.addEventListener('change', render);
+render();
+
+const btn = document.getElementById('menuBtn'), links = document.getElementById('links');
+function setMenu(o) { links.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); document.body.style.overflow = o ? 'hidden' : ''; }
+btn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+</script>
+</body>
+</html>
